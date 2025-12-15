@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>K-Frame Studio</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#46ec13",
+              "background-light": "#f6f8f6",
+              "background-dark": "#142210",
+              "pastel-pink": "#FEE6E8",
+              "pastel-beige": "#F9F3E5",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom scrollbar for sidebar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #152211;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2c4823;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f6732;
+      }
+      .doodle-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(5deg);
+        }
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen flex flex-col"
+  >
+    <!-- Top Navigation -->
+    <header
+      class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2c4823] px-6 py-3 bg-[#152211] shrink-0 z-20"
+    >
+      <div class="flex items-center gap-4 text-white">
+        <div
+          class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary"
+        >
+          <span class="material-symbols-outlined text-xl"
+            >photo_camera_back</span
+          >
+        </div>
+        <h2
+          class="text-white text-lg font-bold leading-tight tracking-[-0.015em]"
+        >
+          K-Cut Studio
+        </h2>
+      </div>
+      <div class="flex gap-3">
+        <button
+          class="flex h-10 px-4 items-center justify-center gap-2 rounded-full border border-[#3f6732] bg-transparent text-white hover:bg-[#2c4823] transition-colors text-sm font-bold"
+        >
+          <span class="material-symbols-outlined text-[18px]">share</span>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+        <button
+          class="flex h-10 px-4 items-center justify-center gap-2 rounded-full bg-primary text-[#152211] hover:bg-white transition-colors text-sm font-bold"
+        >
+          <span class="material-symbols-outlined text-[18px]">login</span>
+          <span>Login</span>
+        </button>
+      </div>
+    </header>
+    <!-- Main Workspace -->
+    <main class="flex flex-1 overflow-hidden relative">
+      <!-- Left: Canvas Area (Hero) -->
+      <section
+        class="flex-1 relative flex items-center justify-center bg-[#0d160b] p-4 lg:p-10 overflow-auto"
+      >
+        <!-- Background Decoration Pattern -->
+        <div
+          class="absolute inset-0 opacity-10 pointer-events-none"
+          style="
+            background-image: radial-gradient(#2c4823 1px, transparent 1px);
+            background-size: 24px 24px;
+          "
+        ></div>
+        <!-- The Photobooth Frame -->
+        <div
+          class="relative w-full max-w-[420px] shadow-2xl transition-all duration-300 transform hover:scale-[1.01]"
+        >
+          <!-- Frame Container -->
+          <div
+            class="bg-pastel-pink p-5 pb-16 rounded-[4px] border-[12px] border-white relative shadow-[0_0_40px_rgba(0,0,0,0.5)] flex flex-col gap-4"
+          >
+            <!-- Frame Header Decoration -->
+            <div class="flex justify-center items-center py-2 gap-2 opacity-60">
+              <span class="material-symbols-outlined text-[#d48c94] text-sm"
+                >star</span
+              >
+              <span
+                class="text-[#d48c94] text-xs font-bold tracking-[0.2em] uppercase"
+                >Memories</span
+              >
+              <span class="material-symbols-outlined text-[#d48c94] text-sm"
+                >star</span
+              >
+            </div>
+            <!-- Photo Slot 1 -->
+            <div
+              class="aspect-[4/5] w-full bg-[#e8e0e1] relative overflow-hidden group cursor-pointer shadow-inner"
+            >
+              <img
+                alt="Photobooth placeholder"
+                class="w-full h-full object-cover opacity-90 transition-opacity group-hover:opacity-100 filter contrast-110 brightness-110"
+                data-alt="Abstract aesthetic gradient with soft pink and blue hues representing a placeholder photo"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOxRMhjCt9GY_sH5cmJDjL3ZANjovc26dfW-8JuFobgqC1Rp8dlsLxNlj43rmTJ244Bb62VbcSuwisJdejUAKbV0QCWtv4SPfY7GoqXn_LX_JfdcRxd9Qk3_3-fgutIUVNr4ukE4NUruSN3Ri8t7SOJ2JTjGpSYUQS3cO-VEpyAAH2OJeef86WCpMuCWS01WwjZByDUjQtkPzsYuUS5QRPG9hq7D2n0HqLsa3m6BMrWI0oXYm6tjMaSaCl4-pvR7LOMNQwnJo_Mkhn"
+              />
+              <!-- Hover Overlay -->
+              <div
+                class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <span
+                  class="material-symbols-outlined text-white text-4xl drop-shadow-md"
+                  >upload</span
+                >
+              </div>
+            </div>
+            <!-- Stickers/Doodles Overlays (Absolute) -->
+            <div
+              class="absolute -top-3 -right-3 doodle-float z-10 pointer-events-none text-primary drop-shadow-md"
+            >
+              <span
+                class="material-symbols-outlined text-4xl fill-current"
+                style="font-variation-settings: 'FILL' 1"
+                >spark</span
+              >
+            </div>
+            <div
+              class="absolute bottom-20 -left-4 doodle-float z-10 pointer-events-none text-[#9fc992] drop-shadow-md"
+              style="animation-delay: 1s"
+            >
+              <span class="material-symbols-outlined text-5xl"
+                >auto_awesome</span
+              >
+            </div>
+            <div class="absolute bottom-4 right-4 z-10 text-[#d48c94]">
+              <p
+                class="font-handwriting text-xs font-medium tracking-widest opacity-70"
+              >
+                2024.10.24
+              </p>
+            </div>
+            <!-- Cute Barcode at bottom -->
+            <div
+              class="absolute bottom-4 left-1/2 -translate-x-1/2 h-8 w-32 bg-white/50 mix-blend-multiply rounded-sm flex items-center justify-center"
+            >
+              <div
+                class="h-4 w-[90%] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48cmVjdCB4PSIzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzMzMyIvPjwvc3ZnPg==')] opacity-40"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating Action Bar (Mobile/Tablet View) -->
+        <div
+          class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 lg:hidden z-30"
+        >
+          <button
+            class="bg-primary text-[#152211] h-12 px-6 rounded-full font-bold shadow-lg flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined">edit</span> Edit Frame
+          </button>
+        </div>
+      </section>
+      <!-- Right: Editor Sidebar -->
+      <aside
+        class="hidden lg:flex flex-col w-[400px] bg-[#152211] border-l border-[#2c4823] shadow-2xl z-20"
+      >
+        <!-- Tabs -->
+        <div class="flex border-b border-[#2c4823] bg-[#1a2c16]">
+          <button
+            class="flex-1 flex flex-col items-center justify-center py-4 border-b-[3px] border-primary text-white gap-1 transition-colors hover:bg-white/5"
+          >
+            <span
+              class="material-symbols-outlined text-2xl text-primary"
+              style="font-variation-settings: 'FILL' 1"
+              >palette</span
+            >
+            <span class="text-xs font-bold uppercase tracking-wider"
+              >Style</span
+            >
+          </button>
+          <button
+            class="flex-1 flex flex-col items-center justify-center py-4 border-b-[3px] border-transparent text-[#9fc992] gap-1 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <span class="material-symbols-outlined text-2xl"
+              >sentiment_satisfied</span
+            >
+            <span class="text-xs font-bold uppercase tracking-wider"
+              >Stickers</span
+            >
+          </button>
+          <button
+            class="flex-1 flex flex-col items-center justify-center py-4 border-b-[3px] border-transparent text-[#9fc992] gap-1 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <span class="material-symbols-outlined text-2xl">tune</span>
+            <span class="text-xs font-bold uppercase tracking-wider"
+              >Filters</span
+            >
+          </button>
+        </div>
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-8">
+          <!-- Section: Background Colors -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-white text-sm font-bold flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg"
+                >format_paint</span
+              >
+              Frame Color
+            </h3>
+            <div class="grid grid-cols-4 gap-3">
+              <button
+                class="aspect-square rounded-full bg-pastel-pink border-2 border-primary shadow-[0_0_0_2px_rgba(70,236,19,0.3)] ring-2 ring-[#152211] ring-offset-2 ring-offset-[#152211]"
+              ></button>
+              <button
+                class="aspect-square rounded-full bg-pastel-beige border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <button
+                class="aspect-square rounded-full bg-[#E0F2FE] border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <!-- Baby Blue -->
+              <button
+                class="aspect-square rounded-full bg-[#F3E8FF] border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <!-- Lavender -->
+              <button
+                class="aspect-square rounded-full bg-[#2a2a2a] border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <button
+                class="aspect-square rounded-full bg-white border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <button
+                class="aspect-square rounded-full bg-gradient-to-br from-pink-200 to-blue-200 border border-white/20 hover:border-white transition-colors"
+              ></button>
+              <div
+                class="aspect-square rounded-full border border-dashed border-[#3f6732] flex items-center justify-center text-[#3f6732] cursor-pointer hover:text-primary hover:border-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">add</span>
+              </div>
+            </div>
+          </div>
+          <!-- Section: Layouts -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-white text-sm font-bold flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">grid_view</span>
+              Layout
+            </h3>
+            <div class="flex flex-col gap-3">
+              <label class="group cursor-pointer">
+                <input
+                  checked=""
+                  class="peer sr-only"
+                  name="layout"
+                  type="radio"
+                />
+                <div
+                  class="flex items-center gap-4 p-3 rounded-xl border border-[#3f6732] bg-[#1a2c16] peer-checked:border-primary peer-checked:bg-[#1f351a] transition-all"
+                >
+                  <div
+                    class="w-10 h-12 bg-white/10 rounded-md border border-white/20"
+                  ></div>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-bold text-white group-hover:text-primary"
+                      >Single Shot</span
+                    >
+                    <span class="text-xs text-[#9fc992]"
+                      >Classic polaroid style</span
+                    >
+                  </div>
+                  <div
+                    class="ml-auto opacity-0 peer-checked:opacity-100 text-primary"
+                  >
+                    <span class="material-symbols-outlined">check_circle</span>
+                  </div>
+                </div>
+              </label>
+              <label class="group cursor-pointer">
+                <input class="peer sr-only" name="layout" type="radio" />
+                <div
+                  class="flex items-center gap-4 p-3 rounded-xl border border-[#3f6732] bg-[#1a2c16] peer-checked:border-primary peer-checked:bg-[#1f351a] transition-all"
+                >
+                  <div
+                    class="w-10 h-12 bg-white/10 rounded-md border border-white/20 flex flex-col gap-[2px] p-[2px]"
+                  >
+                    <div class="flex-1 bg-white/20 rounded-[1px]"></div>
+                    <div class="flex-1 bg-white/20 rounded-[1px]"></div>
+                  </div>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-bold text-white group-hover:text-primary"
+                      >Vertical Strip</span
+                    >
+                    <span class="text-xs text-[#9fc992]"
+                      >4-Cut Korean style</span
+                    >
+                  </div>
+                  <div
+                    class="ml-auto opacity-0 peer-checked:opacity-100 text-primary"
+                  >
+                    <span class="material-symbols-outlined">check_circle</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <!-- Section: Filters -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-white text-sm font-bold flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">contrast</span>
+              Filters
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <label class="cursor-pointer select-none">
+                <input checked="" class="peer sr-only" type="checkbox" />
+                <span
+                  class="flex items-center h-9 px-4 rounded-full border border-[#3f6732] bg-transparent text-xs font-bold text-[#9fc992] peer-checked:bg-primary peer-checked:text-[#152211] peer-checked:border-primary transition-all"
+                >
+                  Grain
+                </span>
+              </label>
+              <label class="cursor-pointer select-none">
+                <input class="peer sr-only" type="checkbox" />
+                <span
+                  class="flex items-center h-9 px-4 rounded-full border border-[#3f6732] bg-transparent text-xs font-bold text-[#9fc992] peer-checked:bg-primary peer-checked:text-[#152211] peer-checked:border-primary transition-all"
+                >
+                  Soft Focus
+                </span>
+              </label>
+              <label class="cursor-pointer select-none">
+                <input class="peer sr-only" type="checkbox" />
+                <span
+                  class="flex items-center h-9 px-4 rounded-full border border-[#3f6732] bg-transparent text-xs font-bold text-[#9fc992] peer-checked:bg-primary peer-checked:text-[#152211] peer-checked:border-primary transition-all"
+                >
+                  Warmth
+                </span>
+              </label>
+              <label class="cursor-pointer select-none">
+                <input class="peer sr-only" type="checkbox" />
+                <span
+                  class="flex items-center h-9 px-4 rounded-full border border-[#3f6732] bg-transparent text-xs font-bold text-[#9fc992] peer-checked:bg-primary peer-checked:text-[#152211] peer-checked:border-primary transition-all"
+                >
+                  B&amp;W
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <!-- Sidebar Footer: Main Actions -->
+        <div
+          class="p-6 border-t border-[#2c4823] bg-[#152211] flex flex-col gap-3"
+        >
+          <div class="flex justify-between gap-2 mb-2">
+            <button
+              class="p-2 text-[#9fc992] hover:text-white hover:bg-white/10 rounded-full transition-colors tooltip-trigger"
+              title="Upload Photo"
+            >
+              <span class="material-symbols-outlined">upload_file</span>
+            </button>
+            <button
+              class="p-2 text-[#9fc992] hover:text-white hover:bg-white/10 rounded-full transition-colors"
+              title="Add Text"
+            >
+              <span class="material-symbols-outlined">text_fields</span>
+            </button>
+            <button
+              class="p-2 text-[#9fc992] hover:text-white hover:bg-white/10 rounded-full transition-colors"
+              title="Shuffle Style"
+            >
+              <span class="material-symbols-outlined">shuffle</span>
+            </button>
+            <button
+              class="p-2 text-[#9fc992] hover:text-white hover:bg-white/10 rounded-full transition-colors"
+              title="Reset"
+            >
+              <span class="material-symbols-outlined">restart_alt</span>
+            </button>
+          </div>
+          <button
+            class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 bg-primary text-[#152211] gap-2 text-base font-bold leading-normal tracking-[0.015em] hover:bg-white hover:scale-[1.02] transition-all shadow-[0_0_15px_rgba(70,236,19,0.3)]"
+          >
+            <span class="material-symbols-outlined">download</span>
+            <span>Download Frame</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

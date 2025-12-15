@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mini Photobooth StyleMate</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class", // Manually toggling for demonstration, though system pref usually preferred
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2563EB", // Vibrant Blue from screenshot
+              "primary-hover": "#1d4ed8",
+              "background-light": "#F1F5F9", // Slate-100
+              "background-dark": "#23274A", // Deep Navy/Midnight Blue based on screenshot
+              "surface-dark": "#2E345E",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Poppins", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem", // rounded-xl
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgba(156, 163, 175, 0.5);
+        border-radius: 20px;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .light-glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-800 dark:text-white transition-colors duration-500 font-sans selection:bg-primary selection:text-white overflow-hidden relative"
+  >
+    <div class="absolute top-4 right-4 z-50">
+      <button
+        class="p-2 rounded-full bg-white dark:bg-white/10 shadow-lg text-slate-800 dark:text-white hover:scale-105 transition-transform"
+        onclick="document.documentElement.classList.toggle('dark')"
+      >
+        <span class="material-icons-round text-xl block dark:hidden"
+          >dark_mode</span
+        >
+        <span class="material-icons-round text-xl hidden dark:block"
+          >light_mode</span
+        >
+      </button>
+    </div>
+    <main
+      class="w-full h-screen flex flex-col items-center justify-center p-4 lg:p-8 relative"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-blue-100/50 to-purple-100/50 dark:from-background-dark dark:to-[#1a1c36] -z-10 transition-colors duration-500"
+      ></div>
+      <div
+        class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"
+      ></div>
+      <div
+        class="w-full max-w-7xl h-full flex flex-col lg:flex-row gap-6 lg:gap-12 items-center lg:items-stretch justify-center"
+      >
+        <div
+          class="flex-1 flex flex-col items-center justify-center w-full max-w-4xl space-y-8 lg:space-y-12 py-4"
+        >
+          <h1
+            class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight text-center drop-shadow-sm"
+          >
+            Mini Photobooth StyleMate
+          </h1>
+          <div
+            class="relative w-full aspect-video max-w-2xl bg-white dark:bg-white/5 rounded-2xl shadow-xl dark:shadow-2xl border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden group transition-all duration-300"
+          >
+            <div
+              class="flex flex-col items-center justify-center text-slate-400 dark:text-white/30 transition-colors"
+            >
+              <div
+                class="p-4 rounded-full bg-slate-100 dark:bg-white/5 mb-3 group-hover:scale-110 transition-transform duration-300"
+              >
+                <span class="material-icons-round text-4xl">perm_media</span>
+              </div>
+              <p class="text-sm font-medium tracking-wide uppercase opacity-70">
+                Camera Feed Ready
+              </p>
+            </div>
+            <div
+              class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary/50 rounded-tl-lg"
+            ></div>
+            <div
+              class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary/50 rounded-tr-lg"
+            ></div>
+            <div
+              class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary/50 rounded-bl-lg"
+            ></div>
+            <div
+              class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary/50 rounded-br-lg"
+            ></div>
+            <div
+              class="absolute bottom-4 right-1/2 translate-x-1/2 lg:translate-x-0 lg:right-4 bg-black/50 backdrop-blur-sm p-1.5 rounded-lg text-white/80 cursor-pointer hover:bg-black/70 transition"
+            >
+              <span class="material-icons-round text-lg">aspect_ratio</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row gap-4 w-full max-w-md justify-center"
+          >
+            <button
+              class="flex-1 bg-primary hover:bg-primary-hover text-white py-3.5 px-6 rounded-xl font-medium shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group"
+            >
+              <span>Take a Photo</span>
+              <span class="text-xl group-hover:rotate-12 transition-transform"
+                >📷</span
+              >
+            </button>
+            <button
+              class="flex-1 bg-primary hover:bg-primary-hover text-white py-3.5 px-6 rounded-xl font-medium shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <span>Open camera</span>
+              <span class="material-icons-round text-xl">videocam</span>
+            </button>
+          </div>
+        </div>
+        <div
+          class="w-full lg:w-80 flex-shrink-0 flex flex-row lg:flex-col gap-4 lg:gap-6 items-center justify-center lg:justify-center overflow-x-auto lg:overflow-visible py-4 px-2 lg:px-0 scrollbar-hide"
+        >
+          <div
+            class="flex-shrink-0 w-64 lg:w-full aspect-[4/3] rounded-xl border border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-sm shadow-sm hover:shadow-md dark:hover:bg-white/10 transition-all cursor-pointer group relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 flex items-center justify-center text-slate-300 dark:text-white/10 group-hover:text-slate-400 dark:group-hover:text-white/20 transition-colors"
+            >
+              <span class="material-icons-round text-5xl">image</span>
+            </div>
+            <div
+              class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+            ></div>
+          </div>
+          <div
+            class="flex-shrink-0 w-64 lg:w-full aspect-[4/3] rounded-xl border border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-sm shadow-sm hover:shadow-md dark:hover:bg-white/10 transition-all cursor-pointer group relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 flex items-center justify-center text-slate-300 dark:text-white/10 group-hover:text-slate-400 dark:group-hover:text-white/20 transition-colors"
+            >
+              <span class="material-icons-round text-5xl">image</span>
+            </div>
+          </div>
+          <div
+            class="flex-shrink-0 w-64 lg:w-full aspect-[4/3] rounded-xl border border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-sm shadow-sm hover:shadow-md dark:hover:bg-white/10 transition-all cursor-pointer group relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 flex items-center justify-center text-slate-300 dark:text-white/10 group-hover:text-slate-400 dark:group-hover:text-white/20 transition-colors"
+            >
+              <span class="material-icons-round text-5xl">image</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      // Check local storage or system preference, default to dark to match screenshot style
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        // Forcing dark mode initially as the screenshot is dark mode
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </body>
+</html>
